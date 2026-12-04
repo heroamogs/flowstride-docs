@@ -1,14 +1,39 @@
 # The interactive dashboard
 
-In a local terminal, run `npx flowstride run` to open the live dashboard. The terminal also prints its localhost URL.
+Start a local Flowstride (FS) session with `npx flowstride run`. The dashboard opens in your browser, and the terminal prints its localhost URL.
+
+## Pause and inspect a running flow
+
+1. Select the tab for a flow that is running and click **Pause and inspect**. The button shows **Pausing…** while the current step finishes. When the terminal shows **Paused**, that flow is waiting.
+2. Click a field in the live page and type, or scroll to the element you want to examine. To read an element’s tag and attributes, click **Inspect element**, then click the element. Choose **Finish inspecting** to interact with the page again.
+3. Click **Resume** beside the paused flow. FS continues in the same browser session. If you changed a field while paused, the next test step sees your edit.
+
+For a flow that finishes too quickly to pause by hand, place [`flow.pause`](/reference/data-and-run-control#interactive-pause) at the point you want to inspect. Live inspection needs an open browser page and screenshot capture. In a protected handoff or a run with screenshots disabled, you can still pause and resume.
+
+## Run a saved file or rerun the original group
+
+When the run finishes, keep the dashboard open and save your changes in the editor.
+
+| Button | What FS runs |
+| --- | --- |
+| **Run** | The saved file in the selected tab, including any prerequisite flows it needs for a handoff. |
+| **Rerun** | The group of files originally launched in this dashboard session, using their current saved contents. The selected tab does not change the group. |
+
+For example, if you started with a catalog flow and a login flow, **Run** on the login tab tests your login edit. **Rerun** tests both files again. [Try it with the two starter flows](/guide/your-first-script#try-run-and-rerun)
+
+## Stop the session
+
+Press **Ctrl+C** in the terminal that started FS. This stops the runner and asks the dashboard tab it opened to close. Your other browser tabs stay open. If the browser keeps the dashboard tab open, FS displays **Flowstride has stopped. You can close this tab.**
 
 ## Per-test screens and history
 
 The test tabs identify discovered `.flow` files. A completed test opens at its own last captured step. Selecting an earlier step preserves a separate history cursor for that file. Selecting a sidebar step also selects its owning file.
 
-**Return to Live** applies to the selected file. A rerun clears previous cursors and screens. A step with no screenshot shows an empty state rather than borrowing another file's view. Console/network panels follow the selected file; the full Logs view retains suite-wide records.
+After a run, each captured step is a screenshot. **Return to Live** leaves that step’s history and shows the latest captured screen for the selected file. To interact with the application, pause during execution or use [`--headed`](/guide/browser-compatibility) to open its browser window during the run. A rerun clears previous cursors and screens. A step with no screenshot shows an empty state rather than borrowing another file's view. Console/network panels follow the selected file; the full Logs view retains suite-wide records.
 
 ## Test dependencies
+
+In Flowstride Pro, pausing one flow lets independent flows on other workers continue. A flow waiting for data from the paused flow waits for its handoff. For example, if you pause the admin while it creates an account, the new user’s sign-in flow keeps waiting. An independent catalog check can continue on another worker.
 
 Both the admin and its dependent user test appear during a handoff. The user row shows **Waiting for admin-creates-user.flow** in the practice example and starts after the admin file passes. If the admin uses all its retries, the user row shows **Blocked** with the prerequisite name. [Practice handoff](/flow-language/getting-started/fixtures-and-handoffs#follow-an-admin-to-user-handoff)
 

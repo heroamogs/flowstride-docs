@@ -40,7 +40,7 @@ Install the project's required React/React DOM or Vue packages, check the projec
 
 ## A run has finished but the command stays open
 
-Interactive mode keeps its dashboard available for debugging. Press Ctrl+C when finished. Use `run --ci` for an automated process that should exit after writing reports.
+Interactive mode keeps the dashboard available so you can review the results or run a saved edit. Press **Ctrl+C** in the terminal that launched FS. If the dashboard displays **Flowstride has stopped. You can close this tab.**, the runner has exited and you can close the tab yourself. Use `run --ci` for an automated process that exits after writing reports.
 
 ## A test tab has no screenshot
 

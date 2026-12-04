@@ -30,7 +30,9 @@ Use [scenario tags](/reference/data-and-run-control#select-scenarios-by-tag) to 
 
 ## Interactive and CI lifecycles
 
-Interactive execution keeps the local dashboard server open for inspection after the suite ends. Stop it with Ctrl+C when finished.
+In a local run, **Pause and inspect** pauses the selected flow after the current step finishes. The terminal shows **Paused** until you resume that flow. With parallel workers in Flowstride Pro, other flows can continue as their dependencies allow.
+
+After the suite ends, the dashboard stays open for reviewing screenshots, running saved edits, or repeating the original group. Press **Ctrl+C** in the terminal to end the session. [Dashboard controls](/reporting/dashboard#run-a-saved-file-or-rerun-the-original-group)
 
 Native CI forces headless mode, writes `summary.json` and `junit.xml`, and exits. Failed, incomplete, or crashed execution returns nonzero. SIGINT/SIGTERM are recorded as interrupted runs. A configured local `webServer` is owned and stopped by the run.
 
