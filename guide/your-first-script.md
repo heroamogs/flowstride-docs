@@ -15,13 +15,22 @@ npx flowstride run
 
 In an existing npm project, skip `npm init -y`.
 
-On a fresh install, `init` copies the starter and advanced `.flow` files and checks for Chromium. The first run opens the live dashboard and runs `browse-catalog.flow` followed by `login.flow` against the bundled local app. Once these pass, continue below to write a test for your own app. [Practice examples](/guide/working-examples#bundled-practice-app)
+On a fresh install, `init` copies the starter and advanced `.flow` files and checks for Chromium. The first run opens the live dashboard and runs `browse-catalog.flow` and `login.flow` against the bundled local app. [Practice examples](/guide/working-examples#bundled-practice-app)
 
 If browser setup did not complete, run:
 
 ```sh
 npx flowstride install
 ```
+
+### Try Run and Rerun
+
+1. Let both starter flows finish. Leave the dashboard and its terminal open.
+2. In your editor, open `flows/examples/starter/login.flow`. Change the heading `Then "The driver account opens"` to `Then "The practice driver is signed in"`. Keep the two assertions underneath and save the file.
+3. Select the **login.flow** tab in the dashboard and click **Run**. Only the login flow runs this time. Expand it in the sidebar to see your new heading and the assertion results.
+4. With **login.flow** still selected, click **Rerun**. Both **browse-catalog.flow** and **login.flow** run again because you launched them together.
+
+Press **Ctrl+C** in the original terminal to finish the practice session before configuring your own application.
 
 ## 2. Configure your application
 
@@ -85,7 +94,7 @@ To test the password eye control before submitting, follow the [password visibil
 npx flowstride run flows/application/account-login.flow
 ```
 
-The live dashboard opens in your browser. The terminal prints its local URL. Select a step to inspect its screen and network records. Close the dashboard or press Ctrl+C when you finish.
+The live dashboard opens in your browser. The terminal prints its local URL. While the flow runs, use [**Pause and inspect**](/reporting/dashboard#pause-and-inspect-a-running-flow) to interact with the login page. After it finishes, select a step to review its screenshot and network records. Press **Ctrl+C** in the terminal when you finish.
 
 ## 5. Run the same flow in CI mode
 

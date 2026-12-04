@@ -22,7 +22,7 @@ npx flowstride run flows/examples/advanced
 
 Run `npx flowstride run flows/examples/advanced/new-user-signs-in.flow` to see just the handoff. Flowstride includes the admin flow automatically. The user row shows **Waiting for admin-creates-user.flow** and starts after the admin passes. Cleanup removes the temporary account after the user test. [Fixtures and handoffs](/flow-language/getting-started/fixtures-and-handoffs)
 
-Add `--ci` for a headless run with saved results. Close the dashboard or press Ctrl+C to stop an interactive practice session.
+Add `--ci` for a headless run with saved results. Press **Ctrl+C** in the terminal to stop an interactive practice session.
 
 ### Read the helpers or combine API and UI
 
